@@ -1033,6 +1033,8 @@ let wfVcDig = false;   // digitou o código à mão
 let wfAqui = false;   // na janelinha do Android: só mostra o login aqui se o hóspede pedir
 let wfState = WQ ? "ask" : "off", wfErr = "", wfChk = false, wfModo = "hosp", wfUh = "", wfPin = "", wfMin = 0;
 if (WQ) try { fetch(wifiApi(), {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ping:"abriu"})}).catch(() => {}); } catch(_){}
+// acesso ao guia: TODA abertura da página (mede se o PAX entra no site, inclusive via QR do quarto). ?q=<origem> distingue o QR (sem reimprimir os atuais — quem não tiver q conta como acesso genérico).
+try { const _aq = new URLSearchParams(location.search).get("q") || ""; fetch(wifiApi(), {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ping:"acesso", q:_aq})}).catch(() => {}); } catch(_){}
 const WX = {
   pt:{hosp:"Sou hóspede", vis:"Sou visitante", uh:"Apartamento", pin:"4 últimos dígitos do CPF ou passaporte", goH:"Conectar até o check-out", goV:"Conectar por 6 horas",
       qrPede:"Para usar o Wi-Fi como visitante, escaneie o QR code de visitante disponível na recepção e nas áreas do hotel.", qrBtn:"Escanear QR code", qrOu:"ou digite o código impresso abaixo do QR", qrOk:"QR de visitante lido ✓", qrErr:"Código de visitante inválido. Escaneie o QR disponível na recepção.", qrCam:"Aponte a câmera para o QR de visitante", qrFechar:"Fechar", qrSemCam:"Não foi possível abrir a câmera. Use a câmera do celular ou digite o código.", qrLendo:"QR lido! Abrindo o login…", visTxt:"Acesso de cortesia por 6 horas. Hóspede? Use a outra aba e fique conectado até o check-out.", eH:"Não encontramos esses dados. Confira o apartamento e os 4 últimos dígitos do documento de qualquer hóspede do quarto.",
